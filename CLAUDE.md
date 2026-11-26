@@ -42,7 +42,13 @@ its **own** co-located reducer under `reducers/`; it must still never import a
 | `usePagination` | `usePagination.js` | `wiki/usePagination.md` |
 | `useForm` | `useForm.js` | `wiki/useForm.md` |
 | `useModal` | `useModal.js` | `wiki/useModal.md` |
-| `useResponsive` | `useResponsive.js` | `wiki/useResponsive.md` |
+| `useScreen` | `useScreen.js` | `wiki/useScreen.md` |
+| `useBreakpoint` | `useBreakpoint.js` | `wiki/useBreakpoint.md` |
+| `useMediaQuery` | `useMediaQuery.js` | `wiki/useMediaQuery.md` |
+
+> Breakpoints are **not** baked into the kit. `useScreen` reports raw size only;
+> `useBreakpoint(map)` takes the consumer's breakpoints. App-specific values
+> (e.g. Bootstrap's) live in the consuming app, not here.
 
 ## Documentation & the Wiki (IMPORTANT)
 
@@ -70,11 +76,11 @@ When you add, change, or remove a hook, you MUST also:
 - **Group returned keys** logically: data → state → display helpers → handlers → settings → status/flags.
 - **Stable handlers** via `useCallback` so they are safe in dependency arrays.
 - **SSR-safe.** Guard browser globals with `typeof window !== 'undefined'`.
-- **Prefer modern primitives** (`useReducer`, `useId`, `useTransition`, `useDeferredValue`) where they improve coherence, accessibility, or responsiveness — not gratuitously.
+- **Prefer modern primitives** (`useReducer`, `useId`, `useTransition`, `useDeferredValue`, `useSyncExternalStore`) where they improve coherence, accessibility, or responsiveness — not gratuitously. In particular, subscribe to browser stores (viewport, `matchMedia`) via `useSyncExternalStore` (tear-free + SSR-safe), not `useState` + `useEffect`.
 
 ## Requirements
 
-- **React 18 or 19** (hooks use `useTransition` / `useDeferredValue` / `useId`).
+- **React 18 or 19** (hooks use `useTransition` / `useDeferredValue` / `useId` / `useSyncExternalStore`).
 - No build step — hooks are plain ES modules imported directly.
 
 ## Git & Commits

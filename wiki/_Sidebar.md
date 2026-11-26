@@ -10,4 +10,6 @@
 - [[usePagination]]
 - [[useForm]]
 - [[useModal]]
-- [[useResponsive]]
+- [[useScreen]]
+- [[useBreakpoint]]
+- [[useMediaQuery]]

@@ -6,28 +6,16 @@ import {
   useTransition,
   useDeferredValue,
 } from 'react';
+import {
+  PAGINATION_ACTIONS,
+  initPaginationState,
+  paginationReducer,
+} from './reducers/usePagination';
 
 /**
  * Clamp a number into the inclusive [min, max] range.
  */
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
-
-/** Lazy initializer for the reducer state. */
-const init = (itemsPerPage) => ({ page: 1, itemsPerPage });
-
-function reducer(state, action) {
-  switch (action.type) {
-    case 'SET_PAGE':
-      return { ...state, page: action.page };
-    case 'SET_PER_PAGE':
-      // Changing page size always returns to the first page
-      return { page: 1, itemsPerPage: action.itemsPerPage };
-    case 'RESET':
-      return { ...state, page: 1 };
-    default:
-      return state;
-  }
-}
 
 /**
  * Advanced client-side pagination hook.
@@ -51,7 +39,11 @@ export const usePagination = (items = [], initialItemsPerPage = 10, options = {}
 
   const baseId = useId();
   const [isPending, startTransition] = useTransition();
-  const [state, dispatch] = useReducer(reducer, initialItemsPerPage, init);
+  const [state, dispatch] = useReducer(
+    paginationReducer,
+    initialItemsPerPage,
+    initPaginationState
+  );
 
   // Defer the heavy source so rapid upstream changes (typing/filtering) don't
   // block painting. The deferred copy may lag by a frame — that's the point.
@@ -73,7 +65,7 @@ export const usePagination = (items = [], initialItemsPerPage = 10, options = {}
 
   // --- handlers (page changes marked non-urgent via startTransition) ---------
   const goToPage = useCallback((page) => {
-    startTransition(() => dispatch({ type: 'SET_PAGE', page }));
+    startTransition(() => dispatch({ type: PAGINATION_ACTIONS.SET_PAGE, page }));
   }, []);
 
   const nextPage = useCallback(
@@ -89,12 +81,15 @@ export const usePagination = (items = [], initialItemsPerPage = 10, options = {}
 
   const changeItemsPerPage = useCallback((newItemsPerPage) => {
     startTransition(() =>
-      dispatch({ type: 'SET_PER_PAGE', itemsPerPage: newItemsPerPage })
+      dispatch({
+        type: PAGINATION_ACTIONS.SET_PER_PAGE,
+        itemsPerPage: newItemsPerPage,
+      })
     );
   }, []);
 
   const resetPagination = useCallback(() => {
-    startTransition(() => dispatch({ type: 'RESET' }));
+    startTransition(() => dispatch({ type: PAGINATION_ACTIONS.RESET }));
   }, []);
 
   // --- display info ----------------------------------------------------------

@@ -14,7 +14,8 @@ It is currently consumed by the `AH-WELLNESS-HUB/ah-wellness-hub-website` app, m
 react-hooks-kit/
 ├── usePagination.js              # a hook (one file per hook, root level)
 ├── reducers/                     # extracted state machines, one file per hook
-│   └── useModal.js               # modalReducer, MODAL_ACTIONS, initModalState
+│   ├── useModal.js               # modalReducer, MODAL_ACTIONS, initModalState
+│   └── usePagination.js          # paginationReducer, PAGINATION_ACTIONS, initPaginationState
 ├── wiki/                         # SOURCE OF TRUTH for the GitHub Wiki
 │   ├── Home.md
 │   ├── _Sidebar.md               # wiki navigation

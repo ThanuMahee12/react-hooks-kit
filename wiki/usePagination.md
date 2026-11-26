@@ -202,7 +202,7 @@ function DataTable({ rows }) {
 
 ### State machine (reducer)
 
-Page and page size are managed by a single reducer so transitions stay coherent. The current page is additionally **clamped at render time** against `totalPages`, so shrinking the list never leaves you on an empty page.
+Page and page size are managed by a single reducer, extracted to `reducers/usePagination.js` (`paginationReducer`, `PAGINATION_ACTIONS`, `initPaginationState`) so the transitions are unit-testable without React. The current page is additionally **clamped at render time** against `totalPages`, so shrinking the list never leaves you on an empty page.
 
 ```mermaid
 stateDiagram-v2

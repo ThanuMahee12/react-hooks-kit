@@ -13,6 +13,8 @@ It is currently consumed by the `AH-WELLNESS-HUB/ah-wellness-hub-website` app, m
 ```
 react-hooks-kit/
 ├── usePagination.js              # a hook (one file per hook, root level)
+├── reducers/                     # extracted state machines, one file per hook
+│   └── useModal.js               # modalReducer, MODAL_ACTIONS, initModalState
 ├── wiki/                         # SOURCE OF TRUTH for the GitHub Wiki
 │   ├── Home.md
 │   ├── _Sidebar.md               # wiki navigation
@@ -25,6 +27,12 @@ react-hooks-kit/
 ├── README.md
 └── CLAUDE.md
 ```
+
+A hook's root file stays the single entry point. When a hook grows a non-trivial
+state machine, extract the reducer to `reducers/<hook>.js` (pure, React-free,
+unit-testable in isolation) and import it from the hook. The hook file may import
+its **own** co-located reducer under `reducers/`; it must still never import a
+**sibling hook**.
 
 ## Hooks
 
@@ -54,7 +62,8 @@ When you add, change, or remove a hook, you MUST also:
 ## Code Conventions
 
 - **React-only.** No external runtime dependencies. If a hook needs app context (store, router, services), it does not belong here.
-- **Self-contained files.** A hook must not import from sibling hooks, so any single file can be copied out standalone.
+- **No sibling-hook imports.** A hook must not import from another hook. It may import its own extracted reducer from `reducers/<hook>.js`; a hook copied out standalone travels with that one reducer file.
+- **No baked-in static values.** Do not hardcode behavioral constants (timings, thresholds, page sizes, breakpoints) in a generic hook — they are consumer concerns. Expose them as **options with sensible defaults** (e.g. `useModal(initialOpen, { closeDelay = 150 })`) so each consumer owns the value. Don't create a `const/` file for such values.
 - **Named + default export.** `export const useX = ...` and `export default useX;`.
 - **Return a single object**, not a positional array — consumers destructure only what they need.
 - **Group returned keys** logically: data → state → display helpers → handlers → settings → status/flags.

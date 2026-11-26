@@ -14,6 +14,7 @@ Built on modern React primitives (`useReducer`, `useMemo`, `useCallback`, `useId
 | [`useScreen`](https://github.com/ThanuMahee12/react-hooks-kit/wiki/useScreen) | Generic, breakpoint-free viewport size + orientation (`useSyncExternalStore`) |
 | [`useBreakpoint`](https://github.com/ThanuMahee12/react-hooks-kit/wiki/useBreakpoint) | Active responsive band from a consumer-supplied breakpoint map |
 | [`useMediaQuery`](https://github.com/ThanuMahee12/react-hooks-kit/wiki/useMediaQuery) | Boolean subscription to any CSS media query |
+| [`useDevice`](https://github.com/ThanuMahee12/react-hooks-kit/wiki/useDevice) | Device class (mobile/tablet/desktop) + touch/hover capability |
 
 ## Install (submodule)
 

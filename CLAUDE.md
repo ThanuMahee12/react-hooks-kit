@@ -45,6 +45,7 @@ its **own** co-located reducer under `reducers/`; it must still never import a
 | `useScreen` | `useScreen.js` | `wiki/useScreen.md` |
 | `useBreakpoint` | `useBreakpoint.js` | `wiki/useBreakpoint.md` |
 | `useMediaQuery` | `useMediaQuery.js` | `wiki/useMediaQuery.md` |
+| `useDevice` | `useDevice.js` | `wiki/useDevice.md` |
 
 > Breakpoints are **not** baked into the kit. `useScreen` reports raw size only;
 > `useBreakpoint(map)` takes the consumer's breakpoints. App-specific values

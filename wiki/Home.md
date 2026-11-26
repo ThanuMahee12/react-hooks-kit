@@ -25,6 +25,7 @@ Built on modern React primitives (`useReducer`, `useMemo`, `useCallback`, `useId
 | `useScreen` | Generic, breakpoint-free viewport size + orientation (`useSyncExternalStore`) | [[useScreen]] |
 | `useBreakpoint` | Active responsive band from a consumer-supplied breakpoint map | [[useBreakpoint]] |
 | `useMediaQuery` | Boolean subscription to any CSS media query | [[useMediaQuery]] |
+| `useDevice` | Device class (mobile/tablet/desktop) + touch/hover capability | [[useDevice]] |
 
 > More hooks are added over time. Each gets its own reference page in the sidebar.
 

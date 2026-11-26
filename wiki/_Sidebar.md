@@ -13,3 +13,4 @@
 - [[useScreen]]
 - [[useBreakpoint]]
 - [[useMediaQuery]]
+- [[useDevice]]
